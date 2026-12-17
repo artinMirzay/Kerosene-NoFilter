@@ -1,0 +1,5 @@
+LIBRARY ViceHook.dll
+EXPORTS
+    getGameBase
+    keyboardHandlerRegister
+    keyboardHandlerUnregister
