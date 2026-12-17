@@ -1,4 +1,5 @@
 # No Filter for Kerosene
+<img width="2172" height="724" alt="image" src="https://github.com/user-attachments/assets/2d83f14c-2bc7-4e86-84af-d7f9792fd370" />
 
 Want to lose the warm tint in GTA VI but keep the heat shimmer over the roads? No Filter lets you adjust five effects independently from the Kerosene menu. No VISE installation required.
 
