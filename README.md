@@ -1,15 +1,21 @@
 # No Filter for Kerosene
 
-An independent C++ port of [keiranross/No Filter](https://github.com/keiranross/nofilter) for ViceHook and Kerosene. Version 0.1.0 is a **test build** for GTA VI 1.0.2.1, Windows x64, single-player. It has passed simulated tests under Wine. It still needs an in-game check, including on Kevroq.
+Adjust GTA VI's vignette, colour tint, film grain, lens distortion and heat haze from **Addons > No Filter**. Press **U** with the menu closed to compare your settings with the original picture.
+
+This is [artinMirzay](https://github.com/artinMirzay)'s independent C++ port of [No Filter by keiranross](https://github.com/keiranross/nofilter). It runs through Kerosene and ViceHook without a separate VISE installation.
+
+**Version 0.1.0** targets GTA VI 1.0.2.1 on Windows x64 in single-player. The maintainer tested it in-game on Kevroq. Automated tests also passed under Wine. Other compatibility layers remain unverified.
 
 ## Install
+
+If you downloaded **Code > Download ZIP**, [build the two files](#build-and-tests) first. If you already have both files, follow the steps below.
 
 1. Close the game. Use a working Kerosene installation with addon API 1.1 or later (Kerosene 0.10.0+) and its compatible ViceHook.
 2. Copy **NoFilter.asi** and **NoFilterTimecycle.dll** from the package together into the same mods folder as **Kerosene.asi** and **ViceHook.dll**. Leave your existing files in place. The source folder and sample settings can stay outside the game.
 3. Start the game, load a save and open **Addons > No Filter**. Turn on **Enable No Filter**. It starts off on first use. Check that **Status** reaches **Active**.
 4. Close the menu and press **U** once to see the game's filters. Press it again to return to your settings. You can also use **Compare with Game** in the menu.
 
-No VISE installation or Luau script is needed. Avoid running another timecycle hook, including VISE's timecycle feature, alongside this build. Two mods trying to change the same function can conflict.
+Avoid running another timecycle hook, including VISE's timecycle feature, alongside this build. Two mods trying to change the same function can conflict.
 
 ## What the sliders mean
 
@@ -75,12 +81,16 @@ The source directory is self-contained. Run the commands from the directory cont
 
 The Windows tests load the built files with a mock ViceHook and Kerosene host. Inert test images exercise scanning, rejection and hook installation. A separate test calls the post-update code with a simulated weather function. The tests never run code from GTA VI. They cannot establish game compatibility, visual quality, real reload timing or frame rate.
 
-## Credits and licensing
+## Credits
 
-This modified port, dated 2026-12-17, is distributed under [GNU GPL version 3](LICENSE), without warranty. It replaces the original Luau runtime and UI configuration with a Kerosene addon, a native timecycle helper, a menu and an optional settings file. Source and third-party notices accompany the binaries.
+- **[keiranross](https://github.com/keiranross)** wrote the [original No Filter Luau script](https://github.com/keiranross/nofilter/blob/a7ced023550c1c0243bbf6e0ba3f56bf88daf377/nofilter.luau) and [introduced timecycle overrides in VISE](https://github.com/letilav0/VISE/commit/15cb6683eb1de6b294dd4e2129bee4569c07fbcc). This port keeps the original five groups, all 26 variables, default strengths, blending formula and comparison shortcut.
+- **[letilav0 and the VISE contributors](https://github.com/letilav0/VISE/tree/2c59ea61203d2c281c9e4312345ff906664d7f7c)** provided the [game profile](https://github.com/letilav0/VISE/blob/2c59ea61203d2c281c9e4312345ff906664d7f7c/profiles/1.0.2.1.json), timecycle data layout, update order, hashing and [key-name mapping](https://github.com/letilav0/VISE/blob/2c59ea61203d2c281c9e4312345ff906664d7f7c/plugins/luau/src/input_keys.cpp). [iWebbIO](https://github.com/letilav0/VISE/commit/705e75c017eeb73bd9a77bfa85a39484521292ae) improved bounds checks and fault handling in VISE's implementation.
+- **[ACDevkit and the Kerosene contributors](https://github.com/ACDevkit/Kerosene/tree/ba9169ab45012678344d6495597385c6962bf197)** provided the menu, settings system, addon header and example build script. [NaVAWU](https://github.com/ACDevkit/Kerosene/pull/30) created the addon API and example. [Kyuhl](https://github.com/ACDevkit/Kerosene/pull/102) added the spawning functions in the bundled 1.2 header. No Filter itself uses API 1.1.
+- **[Ethan Aldrich (0x000NULL)](https://github.com/0x000NULL/vicehook)** created ViceHook. The game address and keyboard declarations used here come from [ACDevkit's ViceHook fork](https://github.com/ACDevkit/vicehook/tree/7490df3785124d520f6271d6fed5b6a3189045e5).
+- **Tsuda Kageyu and the [MinHook contributors](https://github.com/TsudaKageyu/minhook/tree/c3fcafdc10146beb5919319d0683e44e3c30d537)** provided MinHook 1.3.4, compiled into the timecycle helper. **Vyacheslav Patkov** wrote the Hacker Disassembler Engine used by MinHook.
 
-- [keiranross/nofilter](https://github.com/keiranross/nofilter/blob/a7ced023550c1c0243bbf6e0ba3f56bf88daf377/nofilter.luau) provided the five groups, defaults, 26 variables, comparison behaviour and blending formula. GPL-3.0.
-- [letilav0/VISE](https://github.com/letilav0/VISE/tree/2c59ea61203d2c281c9e4312345ff906664d7f7c) provided the [timecycle profile](https://github.com/letilav0/VISE/blob/2c59ea61203d2c281c9e4312345ff906664d7f7c/profiles/1.0.2.1.json), data layout, update order, hash rules and key resolver. See `third_party/vise/LICENSE` (MIT).
-- [ACDevkit/Kerosene](https://github.com/ACDevkit/Kerosene/tree/ba9169ab45012678344d6495597385c6962bf197) supplied the addon API header and example build setup. See `third_party/kerosene/LICENSE` (MIT).
-- [ACDevkit/vicehook](https://github.com/ACDevkit/vicehook/tree/7490df3785124d520f6271d6fed5b6a3189045e5) supplied the three SDK declarations. See `third_party/vicehook/LICENSE` (MIT).
-- [MinHook 1.3.4](https://github.com/TsudaKageyu/minhook/tree/c3fcafdc10146beb5919319d0683e44e3c30d537) is compiled into the helper. See `third_party/minhook/LICENSE.txt` for the MinHook and HDE notices.
+## License
+
+This C++ adaptation of No Filter, dated 2026-12-17, is distributed under the [GNU General Public License version 3](LICENSE), without warranty. The port adds the Kerosene menu, saved settings, a native timecycle helper and an optional live settings file.
+
+The [VISE](third_party/vise/LICENSE), [Kerosene](third_party/kerosene/LICENSE) and [ViceHook](third_party/vicehook/LICENSE) components retain their MIT notices. [MinHook and HDE](third_party/minhook/LICENSE.txt) retain their BSD notices.
